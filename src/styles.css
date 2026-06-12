@@ -1,0 +1,392 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-green: var(--green);
+  --color-green-2: var(--green-2);
+  --color-terra: var(--terra);
+  --color-terra-2: var(--terra-2);
+  --color-sun: var(--sun);
+
+  --color-border: var(--line);
+  --color-slate: var(--ink-soft);
+  --color-mist: var(--muted);
+  --color-sage: var(--green);
+  --color-amber: var(--terra);
+  --color-clay: var(--terra-2);
+
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--green);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--ink);
+  --color-muted-foreground: var(--ink-soft);
+  --color-accent: var(--surface);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--terra);
+  --color-destructive-foreground: #ffffff;
+  --color-input: var(--line);
+  --color-ring: var(--green);
+  --color-ring-offset-background: var(--paper);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --paper: #efe8da;
+  --surface: #f6f0e1;
+  --line: #e3dbc9;
+  --ink: #221e16;
+  --ink-soft: #4a4538;
+  --muted: #857d6c;
+  --muted-2: #a39a86;
+  --green: #3e6b4f;
+  --green-2: #5c8c6a;
+  --terra: #c2663b;
+  --terra-2: #d98a5e;
+  --sun: #e9b949;
+
+  --glass-bg-a: rgba(255, 253, 248, 0.78);
+  --glass-bg-b: rgba(255, 251, 244, 0.52);
+  --glass-stroke: rgba(255, 255, 255, 0.85);
+  --glass-stroke-soft: rgba(120, 105, 75, 0.16);
+  --glass-shadow: 0 24px 50px -28px rgba(90, 72, 38, 0.45);
+}
+
+.dark {
+  --paper: #14110c;
+  --surface: #1e1a12;
+  --line: #3a3322;
+  --ink: #f4ecd8;
+  --ink-soft: #d4c9af;
+  --muted: #a39a82;
+  --muted-2: #857d6c;
+  --green: #7ab089;
+  --green-2: #95c3a2;
+  --terra: #e29870;
+  --terra-2: #efb28e;
+  --sun: #f0c566;
+
+  --glass-bg-a: rgba(60, 50, 35, 0.55);
+  --glass-bg-b: rgba(40, 33, 22, 0.35);
+  --glass-stroke: rgba(255, 240, 210, 0.12);
+  --glass-stroke-soft: rgba(255, 240, 210, 0.08);
+  --glass-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.75);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  html,
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 350ms ease,
+      color 350ms ease;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* Long words inside cards never push horizontal width */
+  input,
+  textarea,
+  p,
+  span,
+  h1,
+  h2,
+  h3,
+  h4,
+  li {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Daylight glow - fixed behind everything (warm) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 251, 240, 0.65) 0%,
+        rgba(255, 251, 240, 0.25) 140px,
+        transparent 320px
+      ),
+      radial-gradient(140% 80% at 50% -25%, rgba(233, 185, 73, 0.18), transparent 62%),
+      radial-gradient(55% 50% at 8% 105%, rgba(62, 107, 79, 0.22), transparent 70%),
+      radial-gradient(55% 50% at 100% 100%, rgba(194, 102, 59, 0.18), transparent 70%),
+      radial-gradient(40% 40% at 95% 8%, rgba(233, 185, 73, 0.12), transparent 70%);
+    filter: blur(40px);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.45;
+    background-image: radial-gradient(rgba(34, 30, 22, 0.07) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: multiply;
+  }
+
+  .dark body::before {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(50, 42, 28, 0.55) 0%,
+        rgba(50, 42, 28, 0.2) 140px,
+        transparent 320px
+      ),
+      radial-gradient(140% 80% at 50% -25%, rgba(240, 197, 102, 0.1), transparent 62%),
+      radial-gradient(55% 50% at 8% 105%, rgba(122, 176, 137, 0.18), transparent 70%),
+      radial-gradient(55% 50% at 100% 100%, rgba(226, 152, 112, 0.14), transparent 70%);
+  }
+  .dark body::after {
+    opacity: 0.15;
+  }
+
+  #root,
+  body > div {
+    position: relative;
+    z-index: 1;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--green) 35%, transparent);
+    color: var(--ink);
+  }
+
+  /* Hidden scrollbar - scrolling still works */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-track-piece,
+  *::-webkit-scrollbar-corner,
+  *::-webkit-scrollbar-button,
+  *::-webkit-scrollbar-thumb {
+    display: none;
+    background: transparent;
+  }
+}
+
+/* Hover-expand grid: hovered card grows, siblings shrink + dim (used on dashboard) */
+.hover-expand-grid > * {
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+  will-change: transform;
+}
+.hover-expand-grid:has(> *:hover) > *:not(:hover) {
+  transform: scale(0.96);
+  opacity: 0.65;
+  filter: saturate(0.85);
+}
+.hover-expand-grid > *:hover {
+  transform: scale(1.04);
+  z-index: 2;
+}
+
+/* Metrics 2x2 grid: hovered cell expands its row + column; siblings compress.
+   The charts inside re-measure only after the tracks settle (ResponsiveContainer
+   debounce), so the track animation itself stays cheap. Sibling dim is
+   opacity-only - no filter repaints on blurred glass. */
+.metrics-grid {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  transition:
+    grid-template-columns 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    grid-template-rows 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.metrics-grid > * {
+  min-width: 0;
+  min-height: 0;
+  transition: opacity 300ms ease;
+}
+.metrics-grid:has(> *:hover) > *:not(:hover) {
+  opacity: 0.8;
+}
+.metrics-grid:has(> *:nth-child(1):hover) {
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: 1.5fr 1fr;
+}
+.metrics-grid:has(> *:nth-child(2):hover) {
+  grid-template-columns: 1fr 1.6fr;
+  grid-template-rows: 1.5fr 1fr;
+}
+.metrics-grid:has(> *:nth-child(3):hover) {
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: 1fr 1.5fr;
+}
+.metrics-grid:has(> *:nth-child(4):hover) {
+  grid-template-columns: 1fr 1.6fr;
+  grid-template-rows: 1fr 1.5fr;
+}
+
+.textarea-grow {
+  min-height: 0;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+  white-space: pre-wrap;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================ GLASS ============================ */
+@utility glass {
+  background: linear-gradient(160deg, var(--glass-bg-a), var(--glass-bg-b));
+  backdrop-filter: blur(22px) saturate(125%);
+  border: 1px solid var(--glass-stroke);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  border-radius: 22px;
+}
+
+@utility glass-soft {
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--glass-bg-a) 70%, transparent),
+    color-mix(in oklab, var(--glass-bg-b) 55%, transparent)
+  );
+  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid var(--glass-stroke-soft);
+  border-radius: 18px;
+}
+
+@utility chip-terra {
+  background: color-mix(in oklab, var(--terra) 18%, transparent);
+  color: var(--terra);
+  border: 1px solid color-mix(in oklab, var(--terra) 28%, transparent);
+}
+
+@utility chip-green {
+  background: color-mix(in oklab, var(--green) 18%, transparent);
+  color: var(--green);
+  border: 1px solid color-mix(in oklab, var(--green) 30%, transparent);
+}
+
+@utility chip-soft {
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+  color: var(--ink-soft);
+  border: 1px solid var(--glass-stroke-soft);
+}
+
+.dark .chip-soft {
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+}
+
+/* Soft input on glass */
+@utility input-glass {
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+  border: 1px solid var(--glass-stroke-soft);
+  border-radius: 11px;
+  color: var(--ink);
+  transition: 0.18s ease;
+}
+.input-glass::placeholder {
+  color: var(--muted);
+}
+.input-glass:focus {
+  outline: none;
+  border-color: color-mix(in oklab, var(--green) 55%, transparent);
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+@keyframes spin-once {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-once {
+  animation: spin-once 0.7s ease;
+}
+
+/* Fade-up keyframe utility */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

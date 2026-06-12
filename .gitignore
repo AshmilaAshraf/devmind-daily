@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Not published yet - remove this line when ready to add the README to the repo
+README.md
+
+# Dependencies / build output
+node_modules
+dist
+dist-ssr
+.output
+.tanstack/**
+.nitro
+.vercel
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
